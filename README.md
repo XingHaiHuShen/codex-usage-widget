@@ -69,10 +69,12 @@ widget falls back to an available window when Codex does not return the selected
 Token activity is informational. Token counts do not map directly to the remaining
 subscription percentage.
 
-In the detailed Overview, the weekly limit shows `Reference XX%` before actual usage.
-The reference is the elapsed share of the account's actual seven-day quota cycle, based
-on its reset time. Diagonal stripes mark the interval between reference and actual usage.
-It refreshes with usage data and is hidden when cycle timing is missing or expired.
+In the detailed Overview, the weekly limit shows a signed margin such as `Margin +15%`.
+A positive margin means more quota remains than an even pace through the account's
+seven-day cycle would leave. A negative margin means less remains. Diagonal stripes mark
+the gap, and hovering over the progress bar shows the actual and reference usage.
+The widget uses the account's reset time to calculate the reference and hides the margin
+when cycle timing is missing or expired.
 
 When earned rate-limit resets are available, expand **Rate-limit resets** in the detailed
 widget to see each expiration time. **Use reset** always requires confirmation, consumes the

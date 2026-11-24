@@ -35,16 +35,20 @@ public sealed class UsageLimitViewModel
             window.ResetsAt is { } reset && reset >= currentTime &&
             double.IsFinite(window.UsedPercent))
         {
-            ReferencePercent = Math.Clamp(
+            var reference = Math.Clamp(
                 100d * (1d - (reset - currentTime).TotalMinutes / 10_080d), 0d, 100d);
-            ReferenceText = Strings.Format("Usage_ReferencePercent", Math.Round(ReferencePercent.Value));
+            ReferencePercent = reference;
             var used = Math.Clamp(window.UsedPercent, 0d, 100d);
+            var referenceLabel = Math.Round(reference);
+            var usedLabel = Math.Round(used);
+            WeeklyMarginText = Strings.Format("Usage_WeeklyMargin", referenceLabel - usedLabel);
+            WeeklyComparisonText = Strings.Format("Usage_WeeklyComparison", usedLabel, referenceLabel);
             GapLeading = new System.Windows.GridLength(
-                Math.Min(used, ReferencePercent.Value), System.Windows.GridUnitType.Star);
+                Math.Min(used, reference), System.Windows.GridUnitType.Star);
             GapWidth = new System.Windows.GridLength(
-                Math.Abs(used - ReferencePercent.Value), System.Windows.GridUnitType.Star);
+                Math.Abs(used - reference), System.Windows.GridUnitType.Star);
             GapTrailing = new System.Windows.GridLength(
-                100d - Math.Max(used, ReferencePercent.Value), System.Windows.GridUnitType.Star);
+                100d - Math.Max(used, reference), System.Windows.GridUnitType.Star);
         }
     }
 
@@ -64,7 +68,9 @@ public sealed class UsageLimitViewModel
 
     public bool HasReference => ReferencePercent.HasValue;
 
-    public string? ReferenceText { get; }
+    public string? WeeklyMarginText { get; }
+
+    public string? WeeklyComparisonText { get; }
 
     public System.Windows.GridLength GapLeading { get; }
 

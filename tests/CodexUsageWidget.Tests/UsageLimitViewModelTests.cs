@@ -19,7 +19,6 @@ public sealed class UsageLimitViewModelTests
 
         Assert.True(model.HasReference);
         Assert.Equal(expected, model.ReferencePercent);
-        Assert.Equal($"Reference {expected}%", model.ReferenceText);
     }
 
     [Fact]
@@ -28,6 +27,19 @@ public sealed class UsageLimitViewModelTests
         var model = Create(45, Reset.AddDays(-3.5).ToOffset(TimeSpan.FromHours(8)));
 
         Assert.Equal(50, model.ReferencePercent);
+    }
+
+    [Theory]
+    [InlineData(32, "Margin +41%", "Actual used 32% · Reference used 73%")]
+    [InlineData(80, "Margin −7%", "Actual used 80% · Reference used 73%")]
+    [InlineData(73, "Margin 0%", "Actual used 73% · Reference used 73%")]
+    [InlineData(73.4, "Margin 0%", "Actual used 73% · Reference used 73%")]
+    public void WeeklyMarginMatchesTheDisplayedComparison(double used, string margin, string comparison)
+    {
+        var model = Create(used, Reset.AddMinutes(-2_721.6));
+
+        Assert.Equal(margin, model.WeeklyMarginText);
+        Assert.Equal(comparison, model.WeeklyComparisonText);
     }
 
     [Theory]
@@ -58,6 +70,7 @@ public sealed class UsageLimitViewModelTests
             includeWeeklyReference: true, now: Reset.AddDays(-3));
 
         Assert.False(model.HasReference);
+        Assert.Null(model.WeeklyMarginText);
     }
 
     [Fact]

@@ -47,6 +47,15 @@
                        Margin="8,0,0,0" />
         </Grid>
         <Grid Grid.Row="1" Margin="0,7,0,6">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Visibility, ElementName=ReferenceGap}" Value="Visible">
+                            <Setter Property="ToolTip" Value="{Binding WeeklyComparisonText}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
             <ProgressBar Maximum="100"
                          Value="{Binding UsedPercent, Mode=OneWay}"
                          Style="{StaticResource UsageProgress}" />
@@ -81,13 +90,18 @@
             <TextBlock Text="{Binding ResetText}"
                        TextTrimming="CharacterEllipsis"
                        Style="{StaticResource LimitFooterText}" />
-            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="8,0,0,0">
-                <TextBlock Text="{Binding ReferenceText}" Margin="0,0,12,0"
-                           Visibility="{Binding Visibility, ElementName=ReferenceGap}"
-                           Style="{StaticResource LimitFooterText}" />
-                <TextBlock Text="{Binding UsedText}"
-                           Style="{StaticResource LimitFooterText}" />
-            </StackPanel>
+            <TextBlock Grid.Column="1" Margin="8,0,0,0">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock" BasedOn="{StaticResource LimitFooterText}">
+                        <Setter Property="Text" Value="{Binding UsedText}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Visibility, ElementName=ReferenceGap}" Value="Visible">
+                                <Setter Property="Text" Value="{Binding WeeklyMarginText}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
         </Grid>
     </Grid>
 </UserControl>
