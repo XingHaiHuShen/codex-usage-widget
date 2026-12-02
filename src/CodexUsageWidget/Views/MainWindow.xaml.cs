@@ -620,8 +620,6 @@ public partial class MainWindow : Window
     private void HideButton_OnClick(object sender, RoutedEventArgs e) =>
         SetDisplayMode(WidgetDisplayMode.TaskbarIndicator);
 
-    private void CloseButton_OnClick(object sender, RoutedEventArgs e) => ExitApplication();
-
     private void MainWindowOnDeactivated(object? sender, EventArgs e)
     {
         if (_displayMode == WidgetDisplayMode.TaskbarIndicator)

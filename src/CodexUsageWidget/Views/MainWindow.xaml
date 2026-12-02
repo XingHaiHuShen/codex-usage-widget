@@ -120,11 +120,6 @@
                             </Canvas>
                         </Viewbox>
                     </Button>
-                    <Button ToolTip="{localization:Loc Common_Exit}"
-                            Style="{StaticResource IconButton}"
-                            Click="CloseButton_OnClick">
-                        <Path Style="{StaticResource CloseGlyph}" />
-                    </Button>
                 </StackPanel>
             </Grid>
 
